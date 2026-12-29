@@ -28,13 +28,25 @@ section{padding:78px 0}.kicker{color:#168f84}.title{font:800 clamp(27px,3.8vw,40
 footer{background:#071321;color:#b7c5cf;padding:28px 0;font-size:10px}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.foot strong{color:white}.footnote{color:#8093a1;margin-top:15px;max-width:900px;font-size:9px}
 @media(max-width:850px){.links{display:none}.intro,.pub-layout{grid-template-columns:1fr;gap:25px}.pillars,.team-grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.wrap{width:calc(100% - 30px)}.hero-inner{padding:75px 0}.pillars,.team-grid,.cap-grid,.project-grid,.gallery{grid-template-columns:1fr}.figure.wide{grid-column:auto}section{padding:60px 0}.hero-meta{gap:17px}}
+
+.milestone-intro{display:grid;grid-template-columns:1fr .8fr;gap:35px;align-items:end}
+.milestone-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:34px}
+.milestone{position:relative;background:#fff;border:1px solid var(--line);padding:24px 24px 22px 76px;min-height:190px}
+.milestone-no{position:absolute;left:22px;top:23px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#e6f4f2;color:#147d73;font:800 13px Manrope}
+.milestone .year{font:800 10px "DM Sans";letter-spacing:.15em;text-transform:uppercase;color:#168f84}
+.milestone h3{font:700 17px/1.3 Manrope;color:var(--navy);margin:8px 0}
+.milestone p{font-size:12px;color:var(--muted);margin:0 0 13px}
+.milestone a{font-size:11px;color:#168f84;font-weight:800}
+.milestone-note{margin-top:19px;padding:15px 18px;border-left:3px solid var(--teal);background:#edf3f6;color:#536779;font-size:11px}
+@media(max-width:700px){.milestone-intro,.milestone-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#home">DNA DAMAGE LABORATORY<small>National Technical University of Athens</small></a>
 <nav class="links" aria-label="Main navigation">
-<a href="#profile">Profile</a><a href="#research">Research</a><a href="#capabilities">Capabilities</a><a href="#team">Our Team</a><a href="#results">Research Gallery</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a class="cta" href="#contact">Collaborate</a>
+<a href="#profile">Profile</a><a href="#milestones">Milestones</a><a href="#research">Research</a><a href="#capabilities">Capabilities</a><a href="#team">Our Team</a><a href="#results">Research Gallery</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a class="cta" href="#contact">Collaborate</a>
 </nav></div></header>
 <main>
 <section class="hero" id="home"><div class="wrap"><div class="hero-inner">
@@ -53,6 +65,22 @@ footer{background:#071321;color:#b7c5cf;padding:28px 0;font-size:10px}.foot{disp
 <aside class="profile"><div class="monogram">AGG</div><h3>Alexandros G. Georgakilas, PhD</h3><p>Professor of Radiation Biophysics</p><p>Director, DNA Damage Laboratory</p><div class="aff">DNA Damage Laboratory, Physics Department, School of Applied Mathematical and Physical Sciences, National Technical University of Athens, Zografou 15780, Greece.</div><p style="margin-top:15px"><a href="https://scholar.google.gr/citations?hl=el&user=MAD6KTcAAAAJ&view_op=list_works" target="_blank" rel="noopener" style="color:#168f84;font-weight:800">Google Scholar profile ↗</a></p><p style="margin-top:8px"><a href="Alexandros_Georgakilas_Horizon_Europe_Academic_CV.pdf" target="_blank" style="color:#168f84;font-weight:800">Download full academic CV ↗</a></p></aside></div>
 <div class="stats"><div class="stat"><b>165</b><span>Peer-reviewed papers*</span></div><div class="stat"><b>21,924</b><span>Google Scholar citations*</span></div><div class="stat"><b>64</b><span>h-index*</span></div><div class="stat"><b>25+ yrs</b><span>Research experience</span></div></div>
 <p class="note">*Bibliometric snapshot from the November 2026 academic CV; figures are time-sensitive and should be refreshed from the live profile before formal use.</p>
+</div></section>
+
+
+<section id="milestones"><div class="wrap">
+<div class="milestone-intro"><div><div class="kicker">Scientific contributions</div><h2 class="title">Scientific Milestones</h2></div>
+<p class="lead">Selected contributions tracing a research trajectory from the detection and processing of complex DNA lesions to systemic radiation effects, radiosensitivity and translational radiotherapy.</p></div>
+<div class="milestone-grid">
+<article class="milestone"><span class="milestone-no">01</span><div class="year">2002 · DNA lesion detection</div><h3>Developing approaches to detect bistranded abasic DNA clusters</h3><p>Work on the detection and quantification of closely opposed abasic lesions in radiation-damaged DNA, contributing to the experimental study of complex DNA damage.</p><a href="https://doi.org/10.1093/nar/gkf393" target="_blank" rel="noopener">Nucleic Acids Research · Read publication ↗</a></article>
+<article class="milestone"><span class="milestone-no">02</span><div class="year">2004 · DNA repair processing</div><h3>Investigating the processing of clustered lesions in human cells</h3><p>Characterisation of bistranded abasic DNA cluster processing in γ-irradiated human hematopoietic cells, addressing how complex lesions are handled by cellular repair systems.</p><a href="https://doi.org/10.1093/nar/gkh871" target="_blank" rel="noopener">Nucleic Acids Research · Read publication ↗</a></article>
+<article class="milestone"><span class="milestone-no">03</span><div class="year">2010 · Systemic DNA damage</div><h3>Investigating tumour-associated DNA damage in distant tissues</h3><p>Collaborative in-vivo research reporting complex DNA damage in distant proliferative tissues in the presence of tumours, extending investigation beyond the local tumour environment.</p><a href="https://doi.org/10.1073/pnas.1008260107" target="_blank" rel="noopener">PNAS · Read publication ↗</a></article>
+<article class="milestone"><span class="milestone-no">04</span><div class="year">2013 · Field synthesis</div><h3>Consolidating knowledge on induction and repair of clustered DNA lesions</h3><p>A review examining the biological significance, induction and repair of clustered DNA damage, helping frame key mechanistic questions for radiation research.</p><a href="https://doi.org/10.1667/RR3041.1" target="_blank" rel="noopener">Radiation Research · Read publication ↗</a></article>
+<article class="milestone"><span class="milestone-no">05</span><div class="year">2017 · Individual radiosensitivity</div><h3>Exploring molecular determinants of normal-tissue and tumour radiosensitivity</h3><p>A bioinformatic approach to radiosensitivity-associated molecules and pathways, including potential molecular signatures relevant to tumour response and normal-tissue effects.</p><a href="https://doi.org/10.1016/j.canlet.2017.05.023" target="_blank" rel="noopener">Cancer Letters · Read publication ↗</a></article>
+<article class="milestone"><span class="milestone-no">06</span><div class="year">2025 · Translational radiotherapy</div><h3>Contributing to the understanding of radiotherapy toxicities</h3><p>A multidisciplinary review of mechanisms, monitoring and management of acute and long-term radiotherapy-related toxicities, with an emphasis on improving patient care.</p><a href="https://doi.org/10.1016/S0140-6736(24)02319-5" target="_blank" rel="noopener">The Lancet · Read publication ↗</a></article>
+<article class="milestone"><span class="milestone-no">07</span><div class="year">2026 · Precision radiotherapy</div><h3>Integrating functional assays, genomics and clinical modelling</h3><p>A contemporary synthesis of approaches for moving from cellular radiosensitivity measurements towards more integrated precision-radiotherapy strategies.</p><a href="https://doi.org/10.3390/cancers18111823" target="_blank" rel="noopener">Cancers · Read publication ↗</a></article>
+</div>
+<p class="milestone-note"><strong>How to read these milestones:</strong> These entries highlight selected contributions from original studies and collaborative reviews. They are not intended to imply sole authorship or exclusive priority for findings; individual publications and co-author contributions are identified in the linked records.</p>
 </div></section>
 
 <section class="dark" id="research"><div class="wrap"><div class="kicker">Research programme</div><h2 class="title">Five connected research pillars</h2><p class="lead">A multidisciplinary programme linking fundamental mechanisms to biomarkers, predictive models and clinically relevant questions.</p>
