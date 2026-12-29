@@ -55,6 +55,9 @@ footer{background:#071321;color:#b7c5cf;padding:28px 0;font-size:10px}.foot{disp
 .news-foot{font-size:11px;color:var(--muted);margin-top:20px}
 @media(max-width:850px){.news-grid{grid-template-columns:1fr 1fr}.news-head{display:block}}
 @media(max-width:560px){.news-grid{grid-template-columns:1fr}}
+
+/* Optional ambient sound control */
+.sound-toggle{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:9px;padding:12px 16px;border:1px solid rgba(131,217,208,.45);border-radius:999px;background:rgba(10,23,40,.94);color:#eaf7f6;font:700 11px "DM Sans",sans-serif;letter-spacing:.03em;box-shadow:0 8px 28px rgba(0,0,0,.2);cursor:pointer;backdrop-filter:blur(12px);transition:transform .2s,border-color .2s,background .2s}.sound-toggle:hover{transform:translateY(-2px);border-color:var(--cyan);background:#102b3c}.sound-toggle:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}.sound-toggle .sound-icon{font-size:16px;line-height:1;color:var(--cyan)}.sound-toggle[aria-pressed="true"] .sound-icon{color:#fff}@media(max-width:560px){.sound-toggle{right:14px;bottom:14px;padding:11px 14px}}
 </style>
 </head>
 <body>
@@ -187,5 +190,38 @@ footer{background:#071321;color:#b7c5cf;padding:28px 0;font-size:10px}.foot{disp
 <div class="contact-box"><h3>Contact the laboratory</h3><p>Alexandros G. Georgakilas, PhD<br>Professor of Radiation Biophysics<br>National Technical University of Athens</p><p><a href="mailto:alexg@mail.ntua.gr">alexg@mail.ntua.gr</a></p><p>DNA Damage Laboratory<br>Physics Department, School of Applied Mathematical and Physical Sciences<br>NTUA, Zografou 15780, Greece</p></div></div></section>
 </main>
 <footer><div class="wrap"><div class="foot"><div><strong>DNA Damage Laboratory</strong><br>National Technical University of Athens</div><div>Professor Alexandros G. Georgakilas, PhD<br>Physics Department · SEMFE · Greece</div><div><a href="http://dielectricsgroup.physics.ntua.gr/medical-physics/index.html" target="_blank" rel="noopener">Official NTUA research group page ↗</a><br><a href="https://scholar.google.gr/citations?hl=el&user=MAD6KTcAAAAJ&view_op=list_works">Google Scholar ↗</a><br><a href="https://radbiodb.physics.ntua.gr/radphysbio/about">RadPhysBio ↗</a></div></div><p class="footnote">This website is a laboratory profile draft prepared for scientific visibility and international collaboration. The team list, selected images and pilot-study results were supplied from laboratory materials. Before final public launch, confirm team members' preferred public titles, permission to display names and images, institutional branding approval, and the current bibliometric snapshot. The microscopy and quantitative results are shown for scientific communication with the limitations stated above.</p><p>© <span id="year"></span> DNA Damage Laboratory, NTUA.</p></div></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<button class="sound-toggle" id="ambientToggle" type="button" aria-pressed="false" aria-label="Play ambient background sound"><span class="sound-icon" aria-hidden="true">♪</span><span id="ambientLabel">Play ambient sound</span></button>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+/* Original synthesised ambient soundscape. Starts only after an explicit click. */
+(() => {
+  const button=document.getElementById('ambientToggle'), label=document.getElementById('ambientLabel');
+  let context=null, master=null, voices=[], playing=false;
+  function startSound(){
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC){label.textContent='Audio unavailable';button.disabled=true;return;}
+    context=new AC(); master=context.createGain(); master.gain.value=0; master.connect(context.destination);
+    [[73.42,'sine',0.19,0],[110,'sine',0.12,-3],[146.83,'sine',0.075,3],[220,'sine',0.025,-5],[293.66,'triangle',0.012,4]].forEach(([hz,type,level,detune])=>{
+      const osc=context.createOscillator(), gain=context.createGain();
+      osc.type=type;osc.frequency.value=hz;osc.detune.value=detune;gain.gain.value=level;
+      osc.connect(gain).connect(master);osc.start();voices.push(osc);
+    });
+    [2,3,4].forEach((voice,i)=>{
+      const lfo=context.createOscillator(), depth=context.createGain();
+      lfo.frequency.value=[0.018,0.026,0.012][i];depth.gain.value=[0.12,0.08,0.04][i];
+      lfo.connect(depth).connect(voices[voice].frequency);lfo.start();voices.push(lfo);
+    });
+    master.gain.setTargetAtTime(0.16,context.currentTime,4);
+    playing=true;button.setAttribute('aria-pressed','true');button.setAttribute('aria-label','Pause ambient background sound');label.textContent='Pause ambient sound';
+  }
+  function stopSound(){
+    if(!context||!playing)return;
+    playing=false;button.setAttribute('aria-pressed','false');button.setAttribute('aria-label','Play ambient background sound');label.textContent='Play ambient sound';
+    const old=context;master.gain.setTargetAtTime(0,old.currentTime,0.7);
+    window.setTimeout(()=>{if(old.state!=='closed')old.close();},2800);
+    context=null;master=null;voices=[];
+  }
+  button.addEventListener('click',()=>{if(playing)stopSound();else startSound();});
+})();
+</script>
 </body></html>
