@@ -43,13 +43,25 @@ footer{background:#071321;color:#b7c5cf;padding:28px 0;font-size:10px}.foot{disp
 
 .pub-importance{margin:8px 0 2px;color:var(--muted);font-size:12px;line-height:1.65}
 .pub-list .pub:first-child,.pub-list .pub:nth-child(2),.pub-list .pub:nth-child(3){border-left:3px solid var(--teal);padding-left:14px}
+
+.news-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:30px}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.news-card{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;min-height:290px;padding:23px}
+.news-tag{font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#168f84}
+.news-date{font-size:10px;color:var(--muted);margin:7px 0 12px}
+.news-card h3{font:700 16px/1.35 Manrope;color:var(--navy);margin:0 0 12px}
+.news-card p{font-size:12px;color:var(--muted);margin:0 0 18px}
+.news-card a{font-size:11px;font-weight:800;color:#168f84;margin-top:auto}
+.news-foot{font-size:11px;color:var(--muted);margin-top:20px}
+@media(max-width:850px){.news-grid{grid-template-columns:1fr 1fr}.news-head{display:block}}
+@media(max-width:560px){.news-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#home">DNA DAMAGE LABORATORY<small>National Technical University of Athens</small></a>
 <nav class="links" aria-label="Main navigation">
-<a href="#profile">Profile</a><a href="#milestones">Milestones</a><a href="#research">Research</a><a href="#capabilities">Capabilities</a><a href="#team">Our Team</a><a href="#results">Research Gallery</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a class="cta" href="#contact">Collaborate</a>
+<a href="#profile">Profile</a><a href="#news">Newsroom</a><a href="#milestones">Milestones</a><a href="#research">Research</a><a href="#capabilities">Capabilities</a><a href="#team">Our Team</a><a href="#results">Research Gallery</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a class="cta" href="#contact">Collaborate</a>
 </nav></div></header>
 <main>
 <section class="hero" id="home"><div class="wrap"><div class="hero-inner">
@@ -70,6 +82,17 @@ footer{background:#071321;color:#b7c5cf;padding:28px 0;font-size:10px}.foot{disp
 <p class="note">*Bibliometric snapshot from the November 2026 academic CV; figures are time-sensitive and should be refreshed from the live profile before formal use.</p>
 </div></section>
 
+
+
+<section id="news"><div class="wrap">
+<div class="news-head"><div><div class="kicker">Laboratory updates</div><h2 class="title">Newsroom</h2><p class="lead">Recent publications and selected news from the DNA Damage Laboratory, its research team and collaborators.</p></div></div>
+<div class="news-grid">
+<article class="news-card"><div class="news-tag">New publication · Virology</div><div class="news-date">12 August 2026 · Published online</div><h3>New insights into conserved DNA motifs in human oncogenic viruses</h3><p>Our collaborative study identifies conserved host-exclusive oligonucleotide motifs enriched in pathogenic genes of human oncogenic viruses, offering new directions for studying viral persistence and host–virus interactions.</p><a href="https://doi.org/10.1016/j.virol.2026.111048" target="_blank" rel="noopener">Read the publication ↗</a></article>
+<article class="news-card"><div class="news-tag">New publication · Radiation protection</div><div class="news-date">18 November 2026 · Published online</div><h3>Assessing uncertainty in lifetime risk estimates from CT</h3><p>A new study compares computational tools for estimating lifetime attributable risk from CT examinations, with a comprehensive assessment of organ-dose and model uncertainties.</p><a href="https://doi.org/10.1007/s00411-026-01267-y" target="_blank" rel="noopener">Read the publication ↗</a></article>
+<article class="news-card"><div class="news-tag">New publication · Cancer biology</div><div class="news-date">26 October 2026</div><h3>Exploring Artemisia herba-alba as a source of AML research hypotheses</h3><p>Network pharmacology and molecular docking reveal candidate mechanisms and molecular targets for further experimental investigation in acute myeloid leukemia.</p><a href="https://doi.org/10.31083/FBL56143" target="_blank" rel="noopener">Read the publication ↗</a></article>
+</div>
+<p class="news-foot">The Newsroom will also feature laboratory announcements, project milestones, conference and seminar participation, new collaborations, awards and opportunities as verified updates become available.</p>
+</div></section>
 
 <section id="milestones"><div class="wrap">
 <div class="milestone-intro"><div><div class="kicker">Scientific contributions</div><h2 class="title">Scientific Milestones</h2></div>
